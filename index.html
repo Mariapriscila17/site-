@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduGame Pro - Aprenda Inglês 🎮✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 40px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 30px;
+      font-size: 3rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      color: white;
+      padding: 20px 35px;
+      margin: 15px 10px;
+      border-radius: 25px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .menu-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .menu-btn:hover::before {
+      left: 100%;
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .game-screen {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-container {
+      background: rgba(0,0,0,0.1);
+      border-radius: 25px;
+      padding: 5px;
+      margin: 20px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #00c851, #007E33);
+      height: 15px;
+      border-radius: 20px;
+      transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: progressShine 2s infinite;
+    }
+
+    @keyframes progressShine {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .level-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #ffc107, #ff8f00);
+      color: #333;
+      padding: 15px 25px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(255,193,7,0.3);
+    }
+
+    .emoji-display {
+      font-size: 10rem;
+      margin: 30px 0;
+      line-height: 1;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      padding: 40px;
+      border-radius: 30px;
+      border: 3px solid rgba(255,255,255,0.3);
+      box-shadow: inset 0 10px 20px rgba(0,0,0,0.05);
+      position: relative;
+      transition: all 0.5s ease;
+    }
+
+    .emoji-display:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+
+    .question {
+      font-size: 1.8rem;
+      color: #2c3e50;
+      margin: 30px 0;
+      font-weight: 600;
+      line-height: 1.4;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .option {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      padding: 20px 25px;
+      border-radius: 20px;
+      font-size: 1.3rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(40,167,69,0.3);
+    }
+
+    .option::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: all 0.5s ease;
+    }
+
+    .option:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .option:hover {
+      background: linear-gradient(135deg, #20c997, #28a745);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(40,167,69,0.4);
+    }
+
+    .option.correct {
+      background: linear-gradient(135deg, #28a745, #20c997) !important;
+      animation: correctPulse 0.8s ease;
+      box-shadow: 0 0 30px rgba(40,167,69,0.6);
+    }
+
+    .option.wrong {
+      background: linear-gradient(135deg, #dc3545, #c82333) !important;
+      animation: wrongShake 0.8s ease;
+      box-shadow: 0 0 30px rgba(220,53,69,0.6);
+    }
+
+    @keyframes correctPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-10px) scale(0.95); }
+      20%, 40%, 60%, 80% { transform: translateX(10px) scale(0.95); }
+    }
+
+    .message {
+      font-size: 1.4rem;
+      margin: 25px 0;
+      padding: 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      transition: all 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message.success {
+      background: linear-gradient(135deg, #d4edda, #c3e6cb);
+      color: #155724;
+      border: 2px solid #28a745;
+      box-shadow: 0 10px 25px rgba(40,167,69,0.2);
+    }
+
+    .message.error {
+      background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+      color: #721c24;
+      border: 2px solid #dc3545;
+      box-shadow: 0 10px 25px rgba(220,53,69,0.2);
+    }
+
+    .celebration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffd700;
+      animation: confettiFall 3s linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .streak-counter {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .emoji-display {
+        font-size: 7rem;
+        padding: 30px;
+      }
+      
+      .options {
+        grid-template-columns: 1fr;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .question {
+        font-size: 1.4rem;
+      }
+      
+      .option {
+        font-size: 1.1rem;
+        padding: 15px 20px;
+      }
+    }
+
+    .difficulty-indicator {
+      display: inline-flex;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .difficulty-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: all 0.3s ease;
+    }
+
+    .difficulty-dot.active {
+      background: linear-gradient(45deg, #ff6b6b, #ffa500);
+      box-shadow: 0 2px 8px rgba(255,107,107,0.4);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, #6c757d, #495057);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(108,117,125,0.3);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(108,117,125,0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="celebration" id="celebration"></div>
+  
+  <div class="container">
+    <div class="streak-counter" id="streakCounter">🔥 Streak: 0</div>
+    
+    <!-- MENU INICIAL -->
+    <div id="menu" class="menu-screen">
+      <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px 30px; border-radius: 20px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+        <h2 style="margin: 0; font-size: 1.5rem; font-weight: 600;">🇺🇸 Professor Ruben's Platform</h2>
+        <p style="margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.9;">Learn English with Fun!</p>
+      </div>
+      
+      <h1>🎮 Learn English Playing ✨</h1>
+      <p style="font-size: 1.3rem; margin-bottom: 40px; color: #666; font-weight: 500;">
+        Aprenda inglês de forma divertida e progressiva!<br>
+        <small>10 níveis • Do básico ao avançado • Para crianças</small>
+      </p>
+      <button class="menu-btn" onclick="startGame('colors')">🎨 COLORS</button>
+      <button class="menu-btn" onclick="startGame('animals')">🐾 ANIMALS</button>
+      <button class="menu-btn" onclick="startGame('numbers')">🔢 NUMBERS</button>
+      <button class="menu-btn" onclick="startGame('family')">👨‍👩‍👧‍👦 FAMILY</button>
+      <button class="menu-btn" onclick="startGame('actions')">🏃‍♂️ ACTIONS</button>
+    </div>
+
+    <!-- TELA DO JOGO -->
+    <div id="game" class="game-screen">
+      <button class="back-btn" onclick="backToMenu()">⬅️ Menu</button>
+      
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+      
+      <div class="level-info" id="levelInfo">
+        <span>⭐ Points: <span id="scoreDisplay">0</span></span>
+        <span>📊 Level: <span id="levelDisplay">1</span>/10</span>
+        <span>❓ <span id="questionNumber">1</span>/3</span>
+      </div>
+
+      <div class="difficulty-indicator" id="difficultyIndicator"></div>
+      
+      <div class="emoji-display" id="emoji">🎮</div>
+      
+      <div class="question" id="question">Loading...</div>
+      
+      <div class="options" id="options"></div>
+      
+      <div class="message" id="message"></div>
+    </div>
+  </div>
+
+  <script>
+    // DADOS DO JOGO PARA ENSINAR INGLÊS - PROGRESSÃO DO FÁCIL AO DIFÍCIL
+    const gameData = {
+      colors: {
+        1: [ // Nível 1: Cores básicas - reconhecimento visual
+          { emoji: '🔴', question: 'What color is this?', answer: 'Red', options: ['Red', 'Blue', 'Green'], difficulty: 1 },
+          { emoji: '🔵', question: 'What color is this?', answer: 'Blue', options: ['Blue', 'Red', 'Yellow'], difficulty: 1 },
+          { emoji: '🟢', question: 'What color is this?', answer: 'Green', options: ['Green', 'Red', 'Purple'], difficulty: 1 }
+        ],
+        2: [ // Nível 2: Mais cores básicas
+          { emoji: '🟡', question: 'What color is this?', answer: 'Yellow', options: ['Yellow', 'Orange', 'Pink'], difficulty: 1 },
+          { emoji: '🟠', question: 'What color is this?', answer: 'Orange', options: ['Orange', 'Red', 'Brown'], difficulty: 1 },
+          { emoji: '🟣', question: 'What color is this?', answer: 'Purple', options: ['Purple', 'Blue', 'Pink'], difficulty: 1 }
+        ],
+        3: [ // Nível 3: Tradução português-inglês
+          { emoji: '🔴', question: 'How do you say "vermelho" in English?', answer: 'Red', options: ['Red', 'Blue', 'Green'], difficulty: 2 },
+          { emoji: '🔵', question: 'How do you say "azul" in English?', answer: 'Blue', options: ['Blue', 'Red', 'Yellow'], difficulty: 2 },
+          { emoji: '🟢', question: 'How do you say "verde" in English?', answer: 'Green', options: ['Green', 'Purple', 'Orange'], difficulty: 2 }
+        ],
+        4: [ // Nível 4: Cores em frases simples
+          { emoji: '🍎', question: 'The apple is...', answer: 'Red', options: ['Red', 'Blue', 'Green'], difficulty: 2 },
+          { emoji: '☀️', question: 'The sun is...', answer: 'Yellow', options: ['Yellow', 'Blue', 'Purple'], difficulty: 2 },
+          { emoji: '🌱', question: 'The grass is...', answer: 'Green', options: ['Green', 'Red', 'Black'], difficulty: 2 }
+        ],
+        5: [ // Nível 5: Descrições mais complexas
+          { emoji: '🌈', question: 'How many colors are in a rainbow?', answer: 'Seven', options: ['Seven', 'Five', 'Ten'], difficulty: 3 },
+          { emoji: '🌙', question: 'At night, the sky is...', answer: 'Dark', options: ['Dark', 'Bright', 'Colorful'], difficulty: 3 },
+          { emoji: '❄️', question: 'Snow is always...', answer: 'White', options: ['White', 'Black', 'Blue'], difficulty: 3 }
+        ],
+        6: [ // Nível 6: Mistura de cores
+          { emoji: '🔴🔵', question: 'Red and blue make...', answer: 'Purple', options: ['Purple', 'Green', 'Orange'], difficulty: 4 },
+          { emoji: '🟡🔴', question: 'Yellow and red make...', answer: 'Orange', options: ['Orange', 'Green', 'Purple'], difficulty: 4 },
+          { emoji: '🔵🟡', question: 'Blue and yellow make...', answer: 'Green', options: ['Green', 'Purple', 'Orange'], difficulty: 4 }
+        ],
+        7: [ // Nível 7: Cores e natureza
+          { emoji: '🌊', question: 'The ocean is...', answer: 'Blue', options: ['Blue', 'Green', 'Red'], difficulty: 3 },
+          { emoji: '🌳', question: 'Tree leaves are usually...', answer: 'Green', options: ['Green', 'Blue', 'Red'], difficulty: 3 },
+          { emoji: '🌸', question: 'Cherry blossoms are...', answer: 'Pink', options: ['Pink', 'Blue', 'Green'], difficulty: 3 }
+        ],
+        8: [ // Nível 8: Cores e objetos
+          { emoji: '🍊', question: 'An orange fruit is...', answer: 'Orange', options: ['Orange', 'Purple', 'Blue'], difficulty: 3 },
+          { emoji: '🍇', question: 'Grapes can be purple or...', answer: 'Green', options: ['Green', 'Red', 'Blue'], difficulty: 4 },
+          { emoji: '🍌', question: 'A ripe banana is...', answer: 'Yellow', options: ['Yellow', 'Green', 'Red'], difficulty: 3 }
+        ],
+        9: [ // Nível 9: Tons e nuances
+          { emoji: '🌅', question: 'A sunset has warm colors like...', answer: 'Orange and pink', options: ['Orange and pink', 'Blue and green', 'Black and white'], difficulty: 4 },
+          { emoji: '🌊', question: 'Deep ocean water is...', answer: 'Dark blue', options: ['Dark blue', 'Light blue', 'Green'], difficulty: 4 },
+          { emoji: '🌙', question: 'The moon appears...', answer: 'Silver', options: ['Silver', 'Gold', 'Red'], difficulty: 4 }
+        ],
+        10: [ // Nível 10: Conceitos avançados
+          { emoji: '🎨', question: 'Primary colors in English are...', answer: 'Red, blue, yellow', options: ['Red, blue, yellow', 'Red, green, blue', 'Orange, purple, green'], difficulty: 5 },
+          { emoji: '🌈', question: 'Colors of the rainbow in order start with...', answer: 'Red, orange, yellow', options: ['Red, orange, yellow', 'Blue, green, red', 'Purple, pink, black'], difficulty: 5 },
+          { emoji: '🖼️', question: 'Colors opposite each other are called...', answer: 'Complementary', options: ['Complementary', 'Primary', 'Secondary'], difficulty: 5 }
+        ]
+      },
+      
+      animals: {
+        1: [ // Nível 1: Animais domésticos básicos
+          { emoji: '🐶', question: 'What animal is this?', answer: 'Dog', options: ['Dog', 'Cat', 'Rabbit'], difficulty: 1 },
+          { emoji: '🐱', question: 'What animal is this?', answer: 'Cat', options: ['Cat', 'Dog', 'Mouse'], difficulty: 1 },
+          { emoji: '🐰', question: 'What animal is this?', answer: 'Rabbit', options: ['Rabbit', 'Squirrel', 'Hamster'], difficulty: 1 }
+        ],
+        2: [ // Nível 2: Animais pequenos
+          { emoji: '🐭', question: 'What small animal is this?', answer: 'Mouse', options: ['Mouse', 'Cat', 'Dog'], difficulty: 1 },
+          { emoji: '🐦', question: 'What animal can fly?', answer: 'Bird', options: ['Bird', 'Fish', 'Cat'], difficulty: 1 },
+          { emoji: '🐸', question: 'What green animal is this?', answer: 'Frog', options: ['Frog', 'Fish', 'Bird'], difficulty: 1 }
+        ],
+        3: [ // Nível 3: Animais da fazenda
+          { emoji: '🐄', question: 'This farm animal gives milk. It\'s a...', answer: 'Cow', options: ['Cow', 'Horse', 'Pig'], difficulty: 2 },
+          { emoji: '🐷', question: 'This pink farm animal is a...', answer: 'Pig', options: ['Pig', 'Cow', 'Sheep'], difficulty: 2 },
+          { emoji: '🐑', question: 'This woolly animal is a...', answer: 'Sheep', options: ['Sheep', 'Goat', 'Horse'], difficulty: 2 }
+        ],
+        4: [ // Nível 4: Sons dos animais
+          { emoji: '🐶', question: 'A dog says...', answer: 'Woof', options: ['Woof', 'Meow', 'Moo'], difficulty: 2 },
+          { emoji: '🐱', question: 'A cat says...', answer: 'Meow', options: ['Meow', 'Woof', 'Oink'], difficulty: 2 },
+          { emoji: '🐄', question: 'A cow says...', answer: 'Moo', options: ['Moo', 'Baa', 'Cluck'], difficulty: 2 }
+        ],
+        5: [ // Nível 5: Animais selvagens básicos
+          { emoji: '🦁', question: 'The king of the jungle is a...', answer: 'Lion', options: ['Lion', 'Tiger', 'Bear'], difficulty: 2 },
+          { emoji: '🐘', question: 'The largest land animal is an...', answer: 'Elephant', options: ['Elephant', 'Hippo', 'Rhino'], difficulty: 2 },
+          { emoji: '🦒', question: 'The tallest animal is a...', answer: 'Giraffe', options: ['Giraffe', 'Elephant', 'Horse'], difficulty: 2 }
+        ],
+        6: [ // Nível 6: Onde vivem os animais
+          { emoji: '🐠', question: 'Fish live in...', answer: 'Water', options: ['Water', 'Trees', 'Caves'], difficulty: 3 },
+          { emoji: '🐦', question: 'Birds build their homes in...', answer: 'Nests', options: ['Nests', 'Holes', 'Water'], difficulty: 3 },
+          { emoji: '🐻', question: 'Bears often sleep in...', answer: 'Caves', options: ['Caves', 'Trees', 'Water'], difficulty: 3 }
+        ],
+        7: [ // Nível 7: Características dos animais
+          { emoji: '🦘', question: 'Which animal jumps very high?', answer: 'Kangaroo', options: ['Kangaroo', 'Elephant', 'Turtle'], difficulty: 3 },
+          { emoji: '🐆', question: 'Which animal runs very fast?', answer: 'Cheetah', options: ['Cheetah', 'Turtle', 'Sloth'], difficulty: 3 },
+          { emoji: '🐢', question: 'Which animal moves very slowly?', answer: 'Turtle', options: ['Turtle', 'Rabbit', 'Horse'], difficulty: 3 }
+        ],
+        8: [ // Nível 8: Animais do oceano
+          { emoji: '🐋', question: 'The largest animal in the ocean is a...', answer: 'Whale', options: ['Whale', 'Shark', 'Dolphin'], difficulty: 4 },
+          { emoji: '🦈', question: 'This ocean predator is a...', answer: 'Shark', options: ['Shark', 'Whale', 'Fish'], difficulty: 4 },
+          { emoji: '🐬', question: 'This smart ocean animal is a...', answer: 'Dolphin', options: ['Dolphin', 'Shark', 'Whale'], difficulty: 4 }
+        ],
+        9: [ // Nível 9: Grupos de animais
+          { emoji: '🐺', question: 'A group of wolves is called a...', answer: 'Pack', options: ['Pack', 'Herd', 'Flock'], difficulty: 4 },
+          { emoji: '🐟', question: 'A group of fish is called a...', answer: 'School', options: ['School', 'Pack', 'Herd'], difficulty: 4 },
+          { emoji: '🐦', question: 'A group of birds is called a...', answer: 'Flock', options: ['Flock', 'Pack', 'School'], difficulty: 4 }
+        ],
+        10: [ // Nível 10: Conhecimento avançado
+          { emoji: '🦇', question: 'Bats navigate using...', answer: 'Echolocation', options: ['Echolocation', 'Vision', 'Smell'], difficulty: 5 },
+          { emoji: '🐙', question: 'An octopus has how many arms?', answer: 'Eight', options: ['Eight', 'Six', 'Ten'], difficulty: 5 },
+          { emoji: '🦉', question: 'Owls are active during the...', answer: 'Night', options: ['Night', 'Day', 'Morning'], difficulty: 5 }
+        ]
+      },
+      
+      numbers: {
+        1: [ // Nível 1: Números básicos 1-3
+          { emoji: '1️⃣', question: 'What number is this?', answer: 'One', options: ['One', 'Two', 'Three'], difficulty: 1 },
+          { emoji: '2️⃣', question: 'What number is this?', answer: 'Two', options: ['Two', 'One', 'Four'], difficulty: 1 },
+          { emoji: '3️⃣', question: 'What number is this?', answer: 'Three', options: ['Three', 'Four', 'Five'], difficulty: 1 }
+        ],
+        2: [ // Nível 2: Números 4-6
+          { emoji: '4️⃣', question: 'What number is this?', answer: 'Four', options: ['Four', 'Five', 'Three'], difficulty: 1 },
+          { emoji: '5️⃣', question: 'What number is this?', answer: 'Five', options: ['Five', 'Four', 'Six'], difficulty: 1 },
+          { emoji: '6️⃣', question: 'What number is this?', answer: 'Six', options: ['Six', 'Seven', 'Five'], difficulty: 1 }
+        ],
+        3: [ // Nível 3: Números 7-10
+          { emoji: '7️⃣', question: 'What number comes after six?', answer: 'Seven', options: ['Seven', 'Eight', 'Six'], difficulty: 2 },
+          { emoji: '8️⃣', question: 'What number comes after seven?', answer: 'Eight', options: ['Eight', 'Nine', 'Seven'], difficulty: 2 },
+          { emoji: '9️⃣', question: 'What number comes before ten?', answer: 'Nine', options: ['Nine', 'Eight', 'Ten'], difficulty: 2 }
+        ],
+        4: [ // Nível 4: Contagem simples
+          { emoji: '🖐️', question: 'How many fingers on one hand?', answer: 'Five', options: ['Five', 'Four', 'Six'], difficulty: 2 },
+          { emoji: '👀', question: 'How many eyes do you have?', answer: 'Two', options: ['Two', 'One', 'Three'], difficulty: 2 },
+          { emoji: '👂👂', question: 'How many ears do you have?', answer: 'Two', options: ['Two', 'One', 'Four'], difficulty: 2 }
+        ],
+        5: [ // Nível 5: Números maiores
+          { emoji: '🔟', question: 'What number is this?', answer: 'Ten', options: ['Ten', 'Eleven', 'Nine'], difficulty: 2 },
+          { emoji: '1️⃣1️⃣', question: 'What number comes after ten?', answer: 'Eleven', options: ['Eleven', 'Twelve', 'Ten'], difficulty: 3 },
+          { emoji: '1️⃣2️⃣', question: 'What number comes after eleven?', answer: 'Twelve', options: ['Twelve', 'Thirteen', 'Eleven'], difficulty: 3 }
+        ],
+        6: [ // Nível 6: Matemática simples
+          { emoji: '1️⃣➕1️⃣', question: 'One plus one equals...', answer: 'Two', options: ['Two', 'Three', 'One'], difficulty: 3 },
+          { emoji: '2️⃣➕2️⃣', question: 'Two plus two equals...', answer: 'Four', options: ['Four', 'Five', 'Three'], difficulty: 3 },
+          { emoji: '3️⃣➕2️⃣', question: 'Three plus two equals...', answer: 'Five', options: ['Five', 'Six', 'Four'], difficulty: 3 }
+        ],
+        7: [ // Nível 7: Números em contexto
+          { emoji: '🕐', question: 'How many hours in half a day?', answer: 'Twelve', options: ['Twelve', 'Ten', 'Twenty'], difficulty: 4 },
+          { emoji: '📅', question: 'How many days in a week?', answer: 'Seven', options: ['Seven', 'Six', 'Eight'], difficulty: 4 },
+          { emoji: '📆', question: 'How many months in a year?', answer: 'Twelve', options: ['Twelve', 'Ten', 'Eleven'], difficulty: 4 }
+        ],
+        8: [ // Nível 8: Números ordinais
+          { emoji: '🥇', question: 'The gold medal is for...', answer: 'First', options: ['First', 'Second', 'Third'], difficulty: 4 },
+          { emoji: '🥈', question: 'The silver medal is for...', answer: 'Second', options: ['Second', 'First', 'Third'], difficulty: 4 },
+          { emoji: '🥉', question: 'The bronze medal is for...', answer: 'Third', options: ['Third', 'First', 'Second'], difficulty: 4 }
+        ],
+        9: [ // Nível 9: Frações simples
+          { emoji: '🍕', question: 'Half of a pizza is...', answer: 'One half', options: ['One half', 'One third', 'One quarter'], difficulty: 5 },
+          { emoji: '🎂', question: 'A quarter of a cake is...', answer: 'One fourth', options: ['One fourth', 'One half', 'One third'], difficulty: 5 },
+          { emoji: '🍫', question: 'One third of a chocolate bar is...', answer: 'One third', options: ['One third', 'One half', 'One quarter'], difficulty: 5 }
+        ],
+        10: [ // Nível 10: Conceitos avançados
+          { emoji: '💯', question: 'Ten times ten equals...', answer: 'One hundred', options: ['One hundred', 'Fifty', 'Twenty'], difficulty: 5 },
+          { emoji: '⭐', question: 'A dozen equals...', answer: 'Twelve', options: ['Twelve', 'Ten', 'Twenty'], difficulty: 5 },
+          { emoji: '🔢', question: 'A score equals...', answer: 'Twenty', options: ['Twenty', 'Ten', 'Fifty'], difficulty: 5 }
+        ]
+      },
+      
+      family: {
+        1: [ // Nível 1: Família básica
+          { emoji: '👨', question: 'This is your...', answer: 'Father', options: ['Father', 'Mother', 'Brother'], difficulty: 1 },
+          { emoji: '👩', question: 'This is your...', answer: 'Mother', options: ['Mother', 'Father', 'Sister'], difficulty: 1 },
+          { emoji: '👶', question: 'This is a...', answer: 'Baby', options: ['Baby', 'Child', 'Adult'], difficulty: 1 }
+        ],
+        2: [ // Nível 2: Irmãos
+          { emoji: '👦', question: 'A male sibling is your...', answer: 'Brother', options: ['Brother', 'Sister', 'Cousin'], difficulty: 1 },
+          { emoji: '👧', question: 'A female sibling is your...', answer: 'Sister', options: ['Sister', 'Brother', 'Cousin'], difficulty: 1 },
+          { emoji: '👨‍👩‍👧‍👦', question: 'This is a...', answer: 'Family', options: ['Family', 'Team', 'Group'], difficulty: 1 }
+        ],
+        3: [ // Nível 3: Avós
+          { emoji: '👴', question: 'Your father\'s father is your...', answer: 'Grandfather', options: ['Grandfather', 'Uncle', 'Father'], difficulty: 2 },
+          { emoji: '👵', question: 'Your mother\'s mother is your...', answer: 'Grandmother', options: ['Grandmother', 'Aunt', 'Mother'], difficulty: 2 },
+          { emoji: '👴👵', question: 'Grandmother and grandfather are...', answer: 'Grandparents', options: ['Grandparents', 'Parents', 'Relatives'], difficulty: 2 }
+        ],
+        4: [ // Nível 4: Tios e tias
+          { emoji: '👨‍🦱', question: 'Your father\'s brother is your...', answer: 'Uncle', options: ['Uncle', 'Cousin', 'Brother'], difficulty: 2 },
+          { emoji: '👩‍🦱', question: 'Your mother\'s sister is your...', answer: 'Aunt', options: ['Aunt', 'Cousin', 'Sister'], difficulty: 2 },
+          { emoji: '👶', question: 'Your uncle\'s child is your...', answer: 'Cousin', options: ['Cousin', 'Sibling', 'Nephew'], difficulty: 2 }
+        ],
+        5: [ // Nível 5: Relacionamentos
+          { emoji: '👰', question: 'A woman on her wedding day is a...', answer: 'Bride', options: ['Bride', 'Wife', 'Mother'], difficulty: 3 },
+          { emoji: '🤵', question: 'A man on his wedding day is a...', answer: 'Groom', options: ['Groom', 'Husband', 'Father'], difficulty: 3 },
+          { emoji: '💑', question: 'Two people in love are...', answer: 'Couple', options: ['Couple', 'Friends', 'Siblings'], difficulty: 3 }
+        ],
+        6: [ // Nível 6: Gerações
+          { emoji: '👶➡️👦➡️👨', question: 'A baby grows up to become an...', answer: 'Adult', options: ['Adult', 'Elder', 'Child'], difficulty: 3 },
+          { emoji: '👨‍👩‍👧‍👦', question: 'Parents and children are different...', answer: 'Generations', options: ['Generations', 'Ages', 'Families'], difficulty: 4 },
+          { emoji: '👴👵👨‍👩‍👧‍👦', question: 'This shows three...', answer: 'Generations', options: ['Generations', 'Families', 'Groups'], difficulty: 4 }
+        ],
+        7: [ // Nível 7: Papéis na família
+          { emoji: '👩‍🍼', question: 'A woman who takes care of babies is a...', answer: 'Mother', options: ['Mother', 'Sister', 'Daughter'], difficulty: 3 },
+          { emoji: '👨‍👦‍👦', question: 'A man with his sons is a...', answer: 'Father', options: ['Father', 'Brother', 'Uncle'], difficulty: 3 },
+          { emoji: '👧', question: 'A young female child is a...', answer: 'Girl', options: ['Girl', 'Woman', 'Lady'], difficulty: 3 }
+        ],
+        8: [ // Nível 8: Família estendida
+          { emoji: '👨‍👦', question: 'Your brother\'s son is your...', answer: 'Nephew', options: ['Nephew', 'Cousin', 'Son'], difficulty: 4 },
+          { emoji: '👩‍👧', question: 'Your sister\'s daughter is your...', answer: 'Niece', options: ['Niece', 'Cousin', 'Daughter'], difficulty: 4 },
+          { emoji: '👨‍👩‍👧‍👦➕👴👵', question: 'Parents, children and grandparents form...', answer: 'Extended family', options: ['Extended family', 'Nuclear family', 'Household'], difficulty: 4 }
+        ],
+        9: [ // Nível 9: Relacionamentos complexos
+          { emoji: '👰‍♀️👨', question: 'When a woman marries, she becomes a...', answer: 'Wife', options: ['Wife', 'Mother', 'Sister'], difficulty: 4 },
+          { emoji: '🤵‍♂️👩', question: 'When a man marries, he becomes a...', answer: 'Husband', options: ['Husband', 'Father', 'Brother'], difficulty: 4 },
+          { emoji: '👨‍👩‍👧‍👦', question: 'Husband, wife and children form a...', answer: 'Nuclear family', options: ['Nuclear family', 'Extended family', 'Household'], difficulty: 4 }
+        ],
+        10: [ // Nível 10: Conceitos avançados
+          { emoji: '🏠👨‍👩‍👧‍👦', question: 'All people living in one house form a...', answer: 'Household', options: ['Household', 'Family', 'Community'], difficulty: 5 },
+          { emoji: '👪➕👪➕👪', question: 'Many families living together form a...', answer: 'Community', options: ['Community', 'Neighborhood', 'Society'], difficulty: 5 },
+          { emoji: '👨‍👩‍👧‍👦🌳', question: 'A diagram showing family relationships is a...', answer: 'Family tree', options: ['Family tree', 'Family photo', 'Family history'], difficulty: 5 }
+        ]
+      },
+      
+      actions: {
+        1: [ // Nível 1: Ações básicas
+          { emoji: '🚶', question: 'What action is this?', answer: 'Walk', options: ['Walk', 'Run', 'Jump'], difficulty: 1 },
+          { emoji: '🏃', question: 'What action is this?', answer: 'Run', options: ['Run', 'Walk', 'Skip'], difficulty: 1 },
+          { emoji: '😴', question: 'What action is this?', answer: 'Sleep', options: ['Sleep', 'Eat', 'Drink'], difficulty: 1 }
+        ],
+        2: [ // Nível 2: Ações com objetos
+          { emoji: '🍽️', question: 'What do you do with food?', answer: 'Eat', options: ['Eat', 'Drink', 'Sleep'], difficulty: 1 },
+          { emoji: '🥤', question: 'What do you do with water?', answer: 'Drink', options: ['Drink', 'Eat', 'Sleep'], difficulty: 1 },
+          { emoji: '📖', question: 'What do you do with a book?', answer: 'Read', options: ['Read', 'Write', 'Draw'], difficulty: 1 }
+        ],
+        3: [ // Nível 3: Ações de movimento
+          { emoji: '🤸', question: 'This person is...', answer: 'Jumping', options: ['Jumping', 'Running', 'Dancing'], difficulty: 2 },
+          { emoji: '💃', question: 'This person is...', answer: 'Dancing', options: ['Dancing', 'Singing', 'Running'], difficulty: 2 },
+          { emoji: '🏊', question: 'This person is...', answer: 'Swimming', options: ['Swimming', 'Running', 'Flying'], difficulty: 2 }
+        ],
+        4: [ // Nível 4: Ações com as mãos
+          { emoji: '✏️', question: 'What do you do with a pencil?', answer: 'Write', options: ['Write', 'Read', 'Eat'], difficulty: 2 },
+          { emoji: '🎨', question: 'What do you do with paint?', answer: 'Paint', options: ['Paint', 'Write', 'Read'], difficulty: 2 },
+          { emoji: '👏', question: 'What action is this?', answer: 'Clap', options: ['Clap', 'Wave', 'Point'], difficulty: 2 }
+        ],
+        5: [ // Nível 5: Ações da boca
+          { emoji: '🎤', question: 'What do you do with your voice?', answer: 'Sing', options: ['Sing', 'Eat', 'Sleep'], difficulty: 2 },
+          { emoji: '🗣️', question: 'What do you do when you communicate?', answer: 'Talk', options: ['Talk', 'Listen', 'Think'], difficulty: 2 },
+          { emoji: '😂', question: 'What do you do when something is funny?', answer: 'Laugh', options: ['Laugh', 'Cry', 'Sleep'], difficulty: 2 }
+        ],
+        6: [ // Nível 6: Ações mentais
+          { emoji: '🤔', question: 'What do you do when you solve problems?', answer: 'Think', options: ['Think', 'Sleep', 'Eat'], difficulty: 3 },
+          { emoji: '🎓', question: 'What do you do at school?', answer: 'Learn', options: ['Learn', 'Sleep', 'Play'], difficulty: 3 },
+          { emoji: '💭', question: 'When you use your mind, you...', answer: 'Think', options: ['Think', 'Feel', 'Move'], difficulty: 3 }
+        ],
+        7: [ // Nível 7: Ações domésticas
+          { emoji: '🧹', question: 'What do you do with a broom?', answer: 'Sweep', options: ['Sweep', 'Cook', 'Wash'], difficulty: 3 },
+          { emoji: '🍳', question: 'What do you do in the kitchen?', answer: 'Cook', options: ['Cook', 'Sleep', 'Study'], difficulty: 3 },
+          { emoji: '🧼', question: 'What do you do to stay clean?', answer: 'Wash', options: ['Wash', 'Eat', 'Sleep'], difficulty: 3 }
+        ],
+        8: [ // Nível 8: Ações de trabalho
+          { emoji: '👩‍⚕️', question: 'What does a doctor do?', answer: 'Heal', options: ['Heal', 'Cook', 'Sing'], difficulty: 4 },
+          { emoji: '👩‍🏫', question: 'What does a teacher do?', answer: 'Teach', options: ['Teach', 'Cook', 'Drive'], difficulty: 4 },
+          { emoji: '👨‍🍳', question: 'What does a chef do?', answer: 'Cook', options: ['Cook', 'Teach', 'Drive'], difficulty: 4 }
+        ],
+        9: [ // Nível 9: Ações emocionais
+          { emoji: '😢', question: 'What do you do when you are sad?', answer: 'Cry', options: ['Cry', 'Laugh', 'Sleep'], difficulty: 4 },
+          { emoji: '🤗', question: 'What do you do to show love?', answer: 'Hug', options: ['Hug', 'Run', 'Write'], difficulty: 4 },
+          { emoji: '😊', question: 'What do you do when you are happy?', answer: 'Smile', options: ['Smile', 'Cry', 'Sleep'], difficulty: 4 }
+        ],
+        10: [ // Nível 10: Ações complexas
+          { emoji: '🎯', question: 'When you focus on a goal, you...', answer: 'Concentrate', options: ['Concentrate', 'Sleep', 'Eat'], difficulty: 5 },
+          { emoji: '🤝', question: 'When you work with others, you...', answer: 'Cooperate', options: ['Cooperate', 'Compete', 'Sleep'], difficulty: 5 },
+          { emoji: '💡', question: 'When you have a new idea, you...', answer: 'Create', options: ['Create', 'Destroy', 'Sleep'], difficulty: 5 }
+        ]
+      }
+    };
+
+    // VARIÁVEIS DO JOGO
+    let currentGame = '';
+    let currentLevel = 1;
+    let currentQuestion = 0;
+    let score = 0;
+    let streak = 0;
+    let questions = [];
+    let totalQuestions = 3;
+
+    // FUNÇÃO PARA INICIAR O JOGO
+    function startGame(gameType) {
+      currentGame = gameType;
+      currentLevel = 1;
+      currentQuestion = 0;
+      score = 0;
+      
+      document.getElementById('menu').style.display = 'none';
+      document.getElementById('game').style.display = 'block';
+      
+      loadLevel();
+    }
+
+    // FUNÇÃO PARA VOLTAR AO MENU
+    function backToMenu() {
+      document.getElementById('menu').style.display = 'block';
+      document.getElementById('game').style.display = 'none';
+      clearMessage();
+    }
+
+    // FUNÇÃO PARA CARREGAR NÍVEL
+    function loadLevel() {
+      questions = gameData[currentGame][currentLevel];
+      currentQuestion = 0;
+      
+      updateUI();
+      loadQuestion();
+    }
+
+    // FUNÇÃO PARA CARREGAR PERGUNTA
+    function loadQuestion() {
+      if (currentQuestion >= questions.length) {
+        // Nível completo
+        if (currentLevel < 10) {
+          currentLevel++;
+          setTimeout(() => {
+            showMessage('🎉 Level Complete! Moving to next level...', 'success');
+            setTimeout(() => {
+              loadLevel();
+            }, 2000);
+          }, 1000);
+        } else {
+          // Jogo completo
+          showMessage('🏆 Congratulations! You completed all levels!', 'success');
+          createCelebration();
+        }
+        return;
+      }
+
+      const question = questions[currentQuestion];
+      
+      document.getElementById('emoji').textContent = question.emoji;
+      document.getElementById('question').textContent = question.question;
+      
+      // Criar indicador de dificuldade
+      updateDifficultyIndicator(question.difficulty);
+      
+      // Embaralhar opções
+      const shuffledOptions = [...question.options].sort(() => Math.random() - 0.5);
+      
+      const optionsContainer = document.getElementById('options');
+      optionsContainer.innerHTML = '';
+      
+      shuffledOptions.forEach(option => {
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.textContent = option;
+        button.onclick = () => checkAnswer(option, question.answer);
+        optionsContainer.appendChild(button);
+      });
+      
+      clearMessage();
+      updateUI();
+    }
+
+    // FUNÇÃO PARA VERIFICAR RESPOSTA
+    function checkAnswer(selectedAnswer, correctAnswer) {
+      const options = document.querySelectorAll('.option');
+      options.forEach(option => {
+        option.disabled = true;
+        if (option.textContent === correctAnswer) {
+          option.classList.add('correct');
+        } else if (option.textContent === selectedAnswer && selectedAnswer !== correctAnswer) {
+          option.classList.add('wrong');
+        }
+      });
+
+      if (selectedAnswer === correctAnswer) {
+        const points = questions[currentQuestion].difficulty * 10;
+        score += points;
+        streak++;
+        showMessage(`🎉 Correct! +${points} points`, 'success');
+        
+        // Efeito de confetti para respostas corretas
+        if (Math.random() > 0.7) {
+          createMiniCelebration();
+        }
+      } else {
+        streak = 0;
+        showMessage(`❌ Wrong! The correct answer is: ${correctAnswer}`, 'error');
+      }
+
+      updateStreakDisplay();
+      currentQuestion++;
+      
+      setTimeout(() => {
+        loadQuestion();
+      }, 2500);
+    }
+
+    // FUNÇÃO PARA ATUALIZAR UI
+    function updateUI() {
+      document.getElementById('scoreDisplay').textContent = score;
+      document.getElementById('levelDisplay').textContent = currentLevel;
+      document.getElementById('questionNumber').textContent = currentQuestion + 1;
+      
+      // Atualizar barra de progresso
+      const totalLevels = 10;
+      const progressPercent = ((currentLevel - 1) / totalLevels) * 100 + (currentQuestion / questions.length / totalLevels) * 100;
+      document.getElementById('progressBar').style.width = progressPercent + '%';
+    }
+
+    // FUNÇÃO PARA MOSTRAR MENSAGEM
+    function showMessage(text, type) {
+      const messageEl = document.getElementById('message');
+      messageEl.textContent = text;
+      messageEl.className = `message ${type}`;
+      messageEl.style.display = 'block';
+    }
+
+    // FUNÇÃO PARA LIMPAR MENSAGEM
+    function clearMessage() {
+      const messageEl = document.getElementById('message');
+      messageEl.style.display = 'none';
+      messageEl.className = 'message';
+    }
+
+    // FUNÇÃO PARA ATUALIZAR INDICADOR DE DIFICULDADE
+    function updateDifficultyIndicator(difficulty) {
+      const indicator = document.getElementById('difficultyIndicator');
+      indicator.innerHTML = '';
+      
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.createElement('div');
+        dot.className = `difficulty-dot ${i <= difficulty ? 'active' : ''}`;
+        indicator.appendChild(dot);
+      }
+    }
+
+    // FUNÇÃO PARA ATUALIZAR DISPLAY DE STREAK
+    function updateStreakDisplay() {
+      document.getElementById('streakCounter').textContent = `🔥 Streak: ${streak}`;
+    }
+
+    // FUNÇÃO PARA CRIAR CELEBRAÇÃO
+    function createCelebration() {
+      const celebration = document.getElementById('celebration');
+      celebration.innerHTML = '';
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.backgroundColor = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'][Math.floor(Math.random() * 6)];
+        celebration.appendChild(confetti);
+      }
+      
+      setTimeout(() => {
+        celebration.innerHTML = '';
+      }, 5000);
+    }
+
+    // FUNÇÃO PARA MINI CELEBRAÇÃO
+    function createMiniCelebration() {
+      const celebration = document.getElementById('celebration');
+      
+      for (let i = 0; i < 10; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.animationDelay = Math.random() * 1 + 's';
+        confetti.style.backgroundColor = ['#ffd700', '#ff6b6b', '#4ecdc4'][Math.floor(Math.random() * 3)];
+        celebration.appendChild(confetti);
+      }
+      
+      setTimeout(() => {
+        const confettis = document.querySelectorAll('.confetti');
+        confettis.forEach(c => c.remove());
+      }, 3000);
+    }
+
+    // INICIALIZAÇÃO
+    document.addEventListener('DOMContentLoaded', function() {
+      clearMessage();
+      updateStreakDisplay();
+    });
+  </script>
+</body>
+</html>
